@@ -262,3 +262,15 @@ This is a research and learning prototype. **It is not a certified medical devic
 ## 📄 License
 
 Third-party packages keep their original licenses. No license has been chosen yet for the original code in this repository. Add a `LICENSE` file (for example MIT) to define how others may reuse it.
+
+## Native C++ offline trace analysis extension
+
+The [trace audit tool](extensions/trace-audit) reads a bounded CSV of synthetic timestamped 2D coordinates. It calculates total path length, elapsed time, stationary segment count, and mean/peak **estimated segment speeds**. It rejects nonfinite data, invalid shape and non-increasing timestamps. This is an offline analysis extension: it does not connect to ROS, control motors, determine safe speeds or validate a wheelchair for physical operation.
+
+```sh
+g++ -std=c++17 -Wall -Wextra -Wpedantic -O2 extensions/trace-audit/trace_audit.cpp -o trace-audit
+./trace-audit extensions/trace-audit/example.csv
+python extensions/trace-audit/test_trace.py ./trace-audit
+```
+
+The [fictional example trace](extensions/trace-audit/example.csv) produces [actual JSON output](extensions/trace-audit/example-output.json) with 10 m total geometric distance in 6 seconds and one stationary segment. These are synthetic computation checks, not real wheelchair data or operational recommendations. The existing firmware and ROS archives are unchanged.

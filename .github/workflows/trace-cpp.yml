@@ -1,0 +1,15 @@
+name: Native trace analysis tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror -O2 extensions/trace-audit/trace_audit.cpp -o /tmp/trace-audit
+      - run: python3 extensions/trace-audit/test_trace.py /tmp/trace-audit
+      - run: /tmp/trace-audit extensions/trace-audit/example.csv | diff - extensions/trace-audit/example-output.json

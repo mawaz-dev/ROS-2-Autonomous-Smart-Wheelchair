@@ -1,0 +1,9 @@
+{
+  "samples": 4,
+  "segments": 3,
+  "stationary_segments": 1,
+  "elapsed_s": 6,
+  "path_length_m": 10,
+  "peak_segment_speed_m_s": 2.5,
+  "mean_speed_m_s": 1.66666666667
+}
